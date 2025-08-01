@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Review System</title>
+    <style>
+      body {
+        background-color: burlywood;
+        font-family: "Edu NSW ACT Cursive", cursive;
+        font-weight: bold;
+        text-align: center;
+        padding: 30px;
+      }
+      .form {
+        width: 700px;
+        background-color: lightcoral;
+        margin: auto;
+        padding: 20px;
+        border-radius: 30px;
+        color: black;
+      }
+      .button {
+        margin-top: 30px;
+        padding: 12px 25px;
+        font-size: 16px;
+        background-color: red;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      input,
+      textarea {
+        border-radius: 10px;
+        padding: 10px;
+        width: 80%;
+        margin: 10px 0;
+      }
+      .review {
+        display: flex;
+        justify-content: center;
+        flex-direction: row-reverse;
+        gap: 5px;
+        margin: 15px 0;
+      }
+      .review input {
+        display: none;
+      }
+      .review label {
+        font-size: 40px;
+        color: lightgray;
+        cursor: pointer;
+      }
+      .review input:checked ~ label {
+        color: gold;
+      }
+      .review label:hover,
+      .review label:hover ~ label {
+        color: gold;
+      }
+    </style>
+  </head>
+  <body>
+    <form class="form" method="POST" action="server.php">
+      <h1>REVIEW</h1>
+      <input type="text" name="name" placeholder="Enter Name" required /><br />
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        required
+      /><br />
+      <textarea
+        name="comment"
+        rows="3"
+        placeholder="Write a comment!"
+        required
+      ></textarea
+      ><br />
+
+      <label><b>Rating:</b></label>
+      <div class="review">
+        <input type="radio" name="review" id="star5" value="5" required /><label
+          for="star5"
+          >&#9733;</label
+        >
+        <input type="radio" name="review" id="star4" value="4" /><label
+          for="star4"
+          >&#9733;</label
+        >
+        <input type="radio" name="review" id="star3" value="3" /><label
+          for="star3"
+          >&#9733;</label
+        >
+        <input type="radio" name="review" id="star2" value="2" /><label
+          for="star2"
+          >&#9733;</label
+        >
+        <input type="radio" name="review" id="star1" value="1" /><label
+          for="star1"
+          >&#9733;</label
+        >
+      </div>
+
+      <button type="submit" class="button">SUBMIT</button>
+    </form>
+    <a class="button" href="display.php">Show All Reviews</a>
+  </body>
+</html>
